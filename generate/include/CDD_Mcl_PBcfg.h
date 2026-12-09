@@ -81,6 +81,12 @@ extern "C"
 
 extern const Mcl_ConfigType Mcl_Config;
 
+/* EMIOS instance configuration. */
+extern const Mcl_EmiosInstanceConfigType Mcl_EmiosInstanceConfig[1U];
+
+/* EMIOS sturcture used for intialization. */
+extern const Mcl_EmiosInitConfigType Mcl_EmiosConfig;
+
 #define MCL_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 /* @violates @ref Mcl_Dma_h_REF_1 MISRA 2012 Required Directive 4.10, Precautions shall be taken in order to prevent the contents of a header file being included more than once. */
 #include "Mcl_MemMap.h"

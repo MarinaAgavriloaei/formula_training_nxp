@@ -148,7 +148,7 @@ const Siul2_Port_Ip_PinSettingsConfig g_pin_mux_InitConfigArr[NUM_OF_CONFIGURED_
     {
         .base                  = IP_SIUL2,
         .pinPortIdx            = 29,
-        .mux                   = PORT_MUX_AS_GPIO,
+        .mux                   = PORT_MUX_ALT2,
         .safeMode              = PORT_SAFE_MODE_DISABLED,
         .pullConfig            = PORT_INTERNAL_PULL_NOT_ENABLED,
         .driveStrength         = PORT_DRIVE_STRENTGTH_NOT_AVAILABLE,

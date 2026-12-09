@@ -12,7 +12,11 @@ C_SRCS += \
 ../generate/src/Dma_Ip_Cfg.c \
 ../generate/src/Dma_Ip_PBcfg.c \
 ../generate/src/Emios_Mcl_Ip_PBcfg.c \
+../generate/src/Emios_Pwm_Ip_PBcfg.c \
+../generate/src/Etpu_Pwm_Ip_PBcfg.c \
+../generate/src/FlexPwm_Ip_PBcfg.c \
 ../generate/src/Flexio_Mcl_Ip_PBcfg.c \
+../generate/src/Flexio_Pwm_Ip_PBcfg.c \
 ../generate/src/Igf_Port_Ip_Cfg.c \
 ../generate/src/Igf_Port_Ip_PBcfg.c \
 ../generate/src/IntCtrl_Ip_Cfg.c \
@@ -28,6 +32,7 @@ C_SRCS += \
 ../generate/src/Port_PBcfg.c \
 ../generate/src/Power_Ip_Cfg.c \
 ../generate/src/Power_Ip_PBcfg.c \
+../generate/src/Pwm_PBcfg.c \
 ../generate/src/Ram_Ip_Cfg.c \
 ../generate/src/Ram_Ip_PBcfg.c \
 ../generate/src/Siul2_Port_Ip_PBcfg.c \
@@ -44,7 +49,11 @@ OBJS += \
 ./generate/src/Dma_Ip_Cfg.o \
 ./generate/src/Dma_Ip_PBcfg.o \
 ./generate/src/Emios_Mcl_Ip_PBcfg.o \
+./generate/src/Emios_Pwm_Ip_PBcfg.o \
+./generate/src/Etpu_Pwm_Ip_PBcfg.o \
+./generate/src/FlexPwm_Ip_PBcfg.o \
 ./generate/src/Flexio_Mcl_Ip_PBcfg.o \
+./generate/src/Flexio_Pwm_Ip_PBcfg.o \
 ./generate/src/Igf_Port_Ip_Cfg.o \
 ./generate/src/Igf_Port_Ip_PBcfg.o \
 ./generate/src/IntCtrl_Ip_Cfg.o \
@@ -60,6 +69,7 @@ OBJS += \
 ./generate/src/Port_PBcfg.o \
 ./generate/src/Power_Ip_Cfg.o \
 ./generate/src/Power_Ip_PBcfg.o \
+./generate/src/Pwm_PBcfg.o \
 ./generate/src/Ram_Ip_Cfg.o \
 ./generate/src/Ram_Ip_PBcfg.o \
 ./generate/src/Siul2_Port_Ip_PBcfg.o \
@@ -76,7 +86,11 @@ C_DEPS += \
 ./generate/src/Dma_Ip_Cfg.d \
 ./generate/src/Dma_Ip_PBcfg.d \
 ./generate/src/Emios_Mcl_Ip_PBcfg.d \
+./generate/src/Emios_Pwm_Ip_PBcfg.d \
+./generate/src/Etpu_Pwm_Ip_PBcfg.d \
+./generate/src/FlexPwm_Ip_PBcfg.d \
 ./generate/src/Flexio_Mcl_Ip_PBcfg.d \
+./generate/src/Flexio_Pwm_Ip_PBcfg.d \
 ./generate/src/Igf_Port_Ip_Cfg.d \
 ./generate/src/Igf_Port_Ip_PBcfg.d \
 ./generate/src/IntCtrl_Ip_Cfg.d \
@@ -92,6 +106,7 @@ C_DEPS += \
 ./generate/src/Port_PBcfg.d \
 ./generate/src/Power_Ip_Cfg.d \
 ./generate/src/Power_Ip_PBcfg.d \
+./generate/src/Pwm_PBcfg.d \
 ./generate/src/Ram_Ip_Cfg.d \
 ./generate/src/Ram_Ip_PBcfg.d \
 ./generate/src/Siul2_Port_Ip_PBcfg.d \

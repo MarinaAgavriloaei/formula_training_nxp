@@ -25,6 +25,7 @@ RTD/src/Flexio_Mcl_Ip_Irq.o: ../RTD/src/Flexio_Mcl_Ip_Irq.c \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_SCB.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_MPU.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Platform_MemMap.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Pwm_Ip_CfgDefines.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Mcl_Ip_Cfg_Defines.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h \
  ../RTD/include/Flexio_Mcl_Ip.h ../RTD/include/Flexio_Mcl_Ip_HwAccess.h \
@@ -57,6 +58,7 @@ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/Platform_TS_T40D34M70I1
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_SCB.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_MPU.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Platform_MemMap.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Pwm_Ip_CfgDefines.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Mcl_Ip_Cfg_Defines.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h:
 ../RTD/include/Flexio_Mcl_Ip.h:

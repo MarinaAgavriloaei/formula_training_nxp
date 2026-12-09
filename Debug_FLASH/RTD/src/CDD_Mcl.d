@@ -36,8 +36,14 @@ RTD/src/CDD_Mcl.o: ../RTD/src/CDD_Mcl.c ../RTD/include/CDD_Mcl.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Mcl_Ip_Cfg_Defines.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Mcl_Ip_Cfg_DeviceRegisters.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_EMIOS.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Pwm_Ip_CfgDefines.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Mcl_Ip_Cfg_Defines.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Pwm_Ip_CfgDefines.h \
+ ../RTD/include/Emios_Mcl_Ip.h ../RTD/include/OsIf.h \
+ ../RTD/include/OsIf_Internal.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/BaseNXP_MemMap.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Mcl_Ip_Cfg.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg.h \
  ../RTD/include/Dma_Ip_Types.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Defines.h \
@@ -63,7 +69,8 @@ RTD/src/CDD_Mcl.o: ../RTD/src/CDD_Mcl.c ../RTD/include/CDD_Mcl.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/CDD_Mcl_PBcfg.h \
  ../RTD/include/CDD_Mcl_Ipw.h ../RTD/include/Lcu_Ip.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Lcu_Ip_Cfg.h \
- ../RTD/include/Lcu_Ip_Types.h ../RTD/include/CDD_Mcl_Irq.h
+ ../RTD/include/Lcu_Ip_Types.h ../RTD/include/CDD_Mcl_Irq.h \
+ ../RTD/include/Emios_Mcl_Ip_Irq.h
 ../RTD/include/CDD_Mcl.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/CDD_Mcl_Cfg.h:
 ../RTD/include/Mcl_Types.h:
@@ -102,8 +109,15 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Mcl_Ip_PBc
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Mcl_Ip_Cfg_Defines.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Mcl_Ip_Cfg_DeviceRegisters.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_EMIOS.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Pwm_Ip_CfgDefines.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Mcl_Ip_Cfg_Defines.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Pwm_Ip_CfgDefines.h:
+../RTD/include/Emios_Mcl_Ip.h:
+../RTD/include/OsIf.h:
+../RTD/include/OsIf_Internal.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/BaseNXP_MemMap.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Mcl_Ip_Cfg.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg.h:
 ../RTD/include/Dma_Ip_Types.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Defines.h:
@@ -132,3 +146,4 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/CDD_Mcl_PBcfg.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Lcu_Ip_Cfg.h:
 ../RTD/include/Lcu_Ip_Types.h:
 ../RTD/include/CDD_Mcl_Irq.h:
+../RTD/include/Emios_Mcl_Ip_Irq.h:

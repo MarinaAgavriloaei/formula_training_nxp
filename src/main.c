@@ -37,6 +37,8 @@ extern "C"{
 #include "Mcu.h"
 #include "Port.h"
 #include "Dio.h"
+#include "Pwm.h"
+#include "CDD_Mcl.h"
 
 /* User includes */
 
@@ -53,12 +55,17 @@ int main(void)
 
 	    /* Initialize the clock tree and apply PLL as system clock */
 	    Mcu_InitClock(McuClockSettingConfig_0);
+	    while (Mcu_GetPllStatus() != MCU_PLL_LOCKED){}
+	    Mcu_DistributePllClock();
+
 
 	    /* Apply a mode configuration */
 	    Mcu_SetMode(McuModeSettingConf_0);
 		Port_Init(NULL_PTR);
+		Mcl_Init(&Mcl_Config);
 
-		Dio_WriteChannel(DioConf_DioChannel_LED_D3, STD_LOW);
+		/*Pwm config, receives configuration pointer*/
+		Pwm_Init(&Pwm_Config);
 
 		while(1){
 			;;

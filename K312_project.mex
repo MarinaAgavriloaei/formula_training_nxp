@@ -47,7 +47,7 @@
                         <pin_feature name="direction" value="INPUT/OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="SIUL2" signal="gpio, 29" pin_num="32" pin_signal="PTA29">
+                  <pin peripheral="eMIOS_1" signal="emios_1_ch_12_h" pin_num="32" pin_signal="PTA29">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
@@ -330,6 +330,21 @@
                   <data type="Version">1.0.0</data>
                </feature>
             </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.pwm" description="Pwm is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.pwm" description="An unsupported version of the Pwm in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="Tool" resourceId="Clocks" description="The Clocks tool is required by the Peripherals tool, but it is disabled." problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data>true</data>
+               </feature>
+            </dependency>
          </dependencies>
          <generated_project_files>
             <file path="board/Siul2_Port_Ip_Cfg.c" update_enabled="true"/>
@@ -355,10 +370,22 @@
             <file path="generate/include/Emios_Mcl_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Emios_Mcl_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
             <file path="generate/include/Emios_Mcl_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Pwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Pwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Pwm_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Etpu_Pwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Etpu_Pwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Etpu_Pwm_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexPwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexPwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/FlexPwm_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Pwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Pwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Pwm_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Igf_Port_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Igf_Port_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/IntCtrl_Ip_Cfg.h" update_enabled="true"/>
@@ -385,6 +412,9 @@
             <file path="generate/include/Power_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Power_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Power_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Pwm_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Pwm_Ipw_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Pwm_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_PBcfg.h" update_enabled="true"/>
@@ -408,7 +438,11 @@
             <file path="generate/src/Dma_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Dma_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Emios_Mcl_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Emios_Pwm_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Etpu_Pwm_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/FlexPwm_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Flexio_Mcl_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Flexio_Pwm_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Igf_Port_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/IntCtrl_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Lcu_Ip_Cfg.c" update_enabled="true"/>
@@ -423,6 +457,7 @@
             <file path="generate/src/Port_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Power_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Power_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Pwm_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Ram_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Ram_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Siul2_Port_Ip_PBcfg.c" update_enabled="true"/>
@@ -482,7 +517,7 @@
                      </config_set>
                   </instance>
                   <instance name="Mcu" uuid="f430b5e8-2c60-4a0e-ba0f-c1b83325deb6" type="Mcu" type_id="Mcu" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="Mcu" quick_selection="autosar_default">
+                     <config_set name="Mcu">
                         <setting name="Name" value="Mcu"/>
                         <struct name="ConfigTimeSupport">
                            <setting name="POST_BUILD_VARIANT_USED" value="false"/>
@@ -902,7 +937,7 @@
                                           <setting name="Name" value="McuPeripheral_3"/>
                                           <setting name="McuPeripheralName" value="EMIOS_1"/>
                                           <setting name="McuModeEntrySlot" value="PRTN0_COFB1_REQ35"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="4">
                                           <setting name="Name" value="McuPeripheral_4"/>
@@ -1456,7 +1491,7 @@
                      </config_set>
                   </instance>
                   <instance name="Mcl" uuid="9eda7bf3-ab9e-46e4-b6b7-907a9a9ffb2f" type="Mcl" type_id="Mcl" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="Mcl" quick_selection="mcl_default">
+                     <config_set name="Mcl">
                         <setting name="Name" value="Mcl"/>
                         <struct name="ConfigTimeSupport">
                            <setting name="POST_BUILD_VARIANT_USED" value="false"/>
@@ -1484,7 +1519,7 @@
                            </struct>
                            <struct name="MclEmiosCommon">
                               <setting name="Name" value="MclEmiosCommon"/>
-                              <setting name="MclEnableEmiosCommon" value="false"/>
+                              <setting name="MclEnableEmiosCommon" value="true"/>
                            </struct>
                            <struct name="MclFlexioCommon">
                               <setting name="Name" value="MclFlexioCommon"/>
@@ -1623,23 +1658,23 @@
                            </array>
                            <array name="EmiosCommon">
                               <struct name="0">
-                                 <setting name="Name" value="EmiosCommon_0"/>
-                                 <setting name="EmiosMclInstances" value="EMIOS_0"/>
+                                 <setting name="Name" value="EmiosCommon_1"/>
+                                 <setting name="EmiosMclInstances" value="EMIOS_1"/>
                                  <setting name="EmiosMclEnableFreezState" value="true"/>
                                  <setting name="EmiosMclEnableGlobalTimeBase" value="true"/>
-                                 <setting name="EmiosMclClkDivVal" value="1"/>
+                                 <setting name="EmiosMclClkDivVal" value="250"/>
                                  <array name="EmiosCommonEcucPartitionRef"/>
                                  <array name="EmiosMclMasterBus">
                                     <struct name="0">
-                                       <setting name="Name" value="EMIOS_0_MasteBus0"/>
-                                       <setting name="EmiosMclMasterBusNumber" value="EMIOS_CH_0"/>
-                                       <setting name="EmiosMclMasterBusModeType" value="MC_UP_COUNTER_START"/>
-                                       <setting name="EmiosMclDefaultPeriod" value="1"/>
+                                       <setting name="Name" value="EMIOS_1_MasteBus0"/>
+                                       <setting name="EmiosMclMasterBusNumber" value="EMIOS_CH_23"/>
+                                       <setting name="EmiosMclMasterBusModeType" value="MCB_UP_COUNTER"/>
+                                       <setting name="EmiosMclDefaultPeriod" value="30000"/>
                                        <setting name="EmiosMclFirstOffsetValue" value="0"/>
-                                       <setting name="EmiosMclMasterBusPrescaler" value="DIV_1"/>
+                                       <setting name="EmiosMclMasterBusPrescaler" value="DIV_16"/>
                                        <setting name="EmiosMclMasterBusAltPrescaler" value="DIV_1"/>
                                        <setting name="EmiosMclChannelAllowDebugMode" value="true"/>
-                                       <setting name="EmiosMclPwmExclusiveAccess" value="false"/>
+                                       <setting name="EmiosMclPwmExclusiveAccess" value="true"/>
                                     </struct>
                                  </array>
                               </struct>
@@ -1858,6 +1893,120 @@
                            <setting name="VendorApiInfix" value=""/>
                            <setting name="VendorId" value="43"/>
                         </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Pwm" uuid="14e2c696-3e39-4d51-ae23-ab1c6b48be70" type="Pwm" type_id="Pwm" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Pwm">
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="true"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="PwmGeneral">
+                           <setting name="Name" value="PwmGeneral"/>
+                           <setting name="PwmMultipartitionEnabled" value="false"/>
+                           <setting name="PwmDevErrorDetect" value="true"/>
+                           <setting name="PwmDutycycleUpdatedEndperiod" value="false"/>
+                           <setting name="PwmPeriodUpdatedEndperiod" value="false"/>
+                           <setting name="PwmNotificationSupported" value="false"/>
+                           <setting name="PwmFaultNotificationSupported" value="false"/>
+                           <setting name="PwmDmaRequestSupported" value="false"/>
+                           <setting name="PwmEnableUserModeSupport" value="false"/>
+                           <array name="PwmLowPowerStatesSupport"/>
+                           <array name="PwmPowerStateAsynchTransitionMode"/>
+                           <setting name="PwmEnableDualClockMode" value="false"/>
+                           <setting name="PwmMultiChannelSync" value="false"/>
+                           <setting name="PwmIndex" value="0"/>
+                           <array name="PwmEcucPartitionRef"/>
+                           <array name="PwmKernelEcucPartitionRef"/>
+                           <array name="PwmPowerStateConfig"/>
+                        </struct>
+                        <struct name="PwmChannelConfigSet">
+                           <array name="PwmChannel">
+                              <struct name="0">
+                                 <setting name="Name" value="PwmChannel_0"/>
+                                 <setting name="PwmChannelId" value="0"/>
+                                 <setting name="PwmHwChannel" value="/Pwm/Pwm/PwmChannelConfigSet/PwmEmios_0/PwmEmiosChannels_0"/>
+                                 <array name="PwmChannelClass">
+                                    <setting name="0" value="PWM_FIXED_PERIOD"/>
+                                 </array>
+                                 <setting name="PwmPeriodInTicks" value="true"/>
+                                 <setting name="PwmPeriodDefault" value="30000"/>
+                                 <setting name="PwmDutycycleDefault" value="16384"/>
+                                 <setting name="PwmPolarity" value="PWM_LOW"/>
+                                 <setting name="PwmIdleState" value="PWM_HIGH"/>
+                                 <array name="PwmNotification">
+                                    <setting name="0" value="NULL_PTR"/>
+                                 </array>
+                                 <setting name="PwmMcuClockReferencePoint" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                 <array name="PwmChannelEcucPartitionRef"/>
+                              </struct>
+                           </array>
+                           <array name="PwmEmios">
+                              <struct name="0">
+                                 <setting name="Name" value="PwmEmios_0"/>
+                                 <setting name="PwmHwInstance" value="Emios_1"/>
+                                 <array name="PwmEmiosChannels">
+                                    <struct name="0">
+                                       <setting name="Name" value="PwmEmiosChannels_0"/>
+                                       <setting name="EmiosChId" value="CH_12"/>
+                                       <setting name="EmiosChMode" value="EMIOS_PWM_IP_MODE_OPWMB"/>
+                                       <setting name="EmiosChFlagGeneration" value="Trailing_Edge"/>
+                                       <setting name="EmiosChCounterBus" value="EMIOS_PWM_IP_BUS_A"/>
+                                       <array name="PwmEmiosBusRef">
+                                          <setting name="0" value="/Mcl/Mcl/MclConfig/EmiosCommon_1/EMIOS_1_MasteBus0"/>
+                                       </array>
+                                       <setting name="EmiosChFreeze" value="false"/>
+                                       <setting name="EmiosChOutputDisable" value="EMIOS_PWM_IP_OUTPUT_DISABLE_NONE"/>
+                                       <setting name="EmiosChPrescaler" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerAlternate" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerSource" value="EMIOS_PWM_IP_PS_SRC_MODULE_CLOCK"/>
+                                       <setting name="EmiosChInterrupt" value="EMIOS_PWM_IP_NOTIFICATION_DISABLED"/>
+                                       <setting name="EmiosChPhaseShift" value="0"/>
+                                       <setting name="EmiosChTrigger" value="0"/>
+                                       <setting name="EmiosChDeadtime" value="0"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                           <array name="PwmFlexio"/>
+                           <array name="FlexPwm"/>
+                           <array name="PwmEtpu"/>
+                           <setting name="Name" value="PwmChannelConfigSet"/>
+                        </struct>
+                        <struct name="PwmConfigurationOfOptApiServices">
+                           <setting name="Name" value="PwmConfigurationOfOptApiServices"/>
+                           <setting name="PwmDeInitApi" value="true"/>
+                           <setting name="PwmGetOutputState" value="false"/>
+                           <setting name="PwmSetDutyCycle" value="false"/>
+                           <setting name="PwmSetOutputToIdle" value="false"/>
+                           <setting name="PwmSetPeriodAndDuty" value="false"/>
+                           <setting name="PwmVersionInfoApi" value="false"/>
+                           <setting name="PwmGetChannelStateApi" value="false"/>
+                           <setting name="PwmSetDutyCycle_NoUpdate" value="false"/>
+                           <setting name="PwmSetPeriodAndDuty_NoUpdate" value="false"/>
+                           <setting name="PwmSetDutyPhaseShift" value="false"/>
+                           <setting name="PwmSetChannelDeadTime" value="false"/>
+                           <setting name="PwmEmiosFastUpdateApi" value="false"/>
+                           <setting name="PwmEnableMaskOutputs" value="false"/>
+                           <setting name="PwmSetCounterBusApi" value="false"/>
+                           <setting name="PwmSetChannelOutputApi" value="false"/>
+                           <setting name="PwmSetTriggerDelayApi" value="false"/>
+                        </struct>
+                        <struct name="CommonPublishedInformation" quick_selection="Default">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="ModuleId" value="121"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                           <array name="VendorApiInfix">
+                              <setting name="0" value=""/>
+                           </array>
+                           <setting name="VendorId" value="43"/>
+                        </struct>
+                        <setting name="Name" value="Pwm"/>
                      </config_set>
                   </instance>
                </instances>
