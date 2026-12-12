@@ -120,11 +120,11 @@ const Emios_Ip_MasterBusConfigType Emios_Mcl_Ip_1_MasterBusConfig[1U] =
         /** @brief Master bus mode for use. */
         EMIOS_IP_MCB_UP_COUNTER,
         /** @brief  Default period */
-        (uint32) 30000U,
+        (uint32) 60000U,
         /** @brief  Offset at start. */
         (uint32) 0U,
         /** @brief  Prescaler value */
-        (uint8) 15U,
+        (uint8) 0U,
         /** @brief  Alternate prescaler value */
         (uint8) 0U,
         /** @brief  Channel Allow Debug Mode */
@@ -146,7 +146,7 @@ const Emios_Ip_GlobalConfigType Emios_Ip_1_GlobalConfig =
     /** @brief  Allow Debug Mode */
     (boolean)TRUE,
     /** @brief  Clock Divider Value */
-    (uint8) 249U,
+    (uint8) 19U,
     /** @brief  Enable Global Time Base */
     (boolean)TRUE
 };

@@ -4,8 +4,16 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
+../RTD/src/Adc.c \
+../RTD/src/Adc_Ipw.c \
+../RTD/src/Adc_Ipw_Irq.c \
+../RTD/src/Adc_Sar_Ip.c \
+../RTD/src/Adc_Sar_Ip_Irq.c \
+../RTD/src/Bctu_Ip.c \
+../RTD/src/Bctu_Ip_Irq.c \
 ../RTD/src/CDD_Mcl.c \
 ../RTD/src/CDD_Mcl_Ipw.c \
+../RTD/src/CDD_Uart.c \
 ../RTD/src/Cache_Ip.c \
 ../RTD/src/Cache_Ip_HwAcc_ArmCoreMx.c \
 ../RTD/src/Clock_Ip.c \
@@ -23,6 +31,7 @@ C_SRCS += \
 ../RTD/src/Clock_Ip_ProgFreqSwitch.c \
 ../RTD/src/Clock_Ip_Selector.c \
 ../RTD/src/Clock_Ip_Specific.c \
+../RTD/src/DSPSS_Api.c \
 ../RTD/src/Det.c \
 ../RTD/src/Det_stub.c \
 ../RTD/src/Dio.c \
@@ -45,12 +54,16 @@ C_SRCS += \
 ../RTD/src/Flexio_Mcl_Ip_Irq.c \
 ../RTD/src/Flexio_Pwm_Ip.c \
 ../RTD/src/Flexio_Pwm_Ip_Irq.c \
+../RTD/src/Flexio_Uart_Ip.c \
+../RTD/src/Flexio_Uart_Ip_Irq.c \
 ../RTD/src/Igf_Port_Ip.c \
 ../RTD/src/IntCtrl_Ip.c \
 ../RTD/src/Lcu_Ip.c \
 ../RTD/src/Lcu_Ip_Hw_Access.c \
 ../RTD/src/Lcu_Ip_Irq.c \
 ../RTD/src/Lcu_Ip_Multipartition.c \
+../RTD/src/Lpuart_Uart_Ip.c \
+../RTD/src/Lpuart_Uart_Ip_Irq.c \
 ../RTD/src/Mcu.c \
 ../RTD/src/Mcu_Dem_Wrapper.c \
 ../RTD/src/Mcu_Ipw.c \
@@ -79,6 +92,7 @@ C_SRCS += \
 ../RTD/src/Pwm_Ipw.c \
 ../RTD/src/Pwm_Ipw_Irq.c \
 ../RTD/src/Ram_Ip.c \
+../RTD/src/SchM_Adc.c \
 ../RTD/src/SchM_BaseNXP.c \
 ../RTD/src/SchM_Dio.c \
 ../RTD/src/SchM_Mcl.c \
@@ -86,16 +100,28 @@ C_SRCS += \
 ../RTD/src/SchM_Platform.c \
 ../RTD/src/SchM_Port.c \
 ../RTD/src/SchM_Pwm.c \
+../RTD/src/SchM_Uart.c \
+../RTD/src/Sdadc_Ip.c \
+../RTD/src/Sdadc_Ip_Irq.c \
 ../RTD/src/Siul2_Dio_Ip.c \
 ../RTD/src/Siul2_Port_Ip.c \
 ../RTD/src/System_Ip.c \
 ../RTD/src/Trgmux_Ip.c \
 ../RTD/src/Trgmux_Ip_HwAcc.c \
-../RTD/src/Tspc_Port_Ip.c 
+../RTD/src/Tspc_Port_Ip.c \
+../RTD/src/Uart_Ipw.c 
 
 OBJS += \
+./RTD/src/Adc.o \
+./RTD/src/Adc_Ipw.o \
+./RTD/src/Adc_Ipw_Irq.o \
+./RTD/src/Adc_Sar_Ip.o \
+./RTD/src/Adc_Sar_Ip_Irq.o \
+./RTD/src/Bctu_Ip.o \
+./RTD/src/Bctu_Ip_Irq.o \
 ./RTD/src/CDD_Mcl.o \
 ./RTD/src/CDD_Mcl_Ipw.o \
+./RTD/src/CDD_Uart.o \
 ./RTD/src/Cache_Ip.o \
 ./RTD/src/Cache_Ip_HwAcc_ArmCoreMx.o \
 ./RTD/src/Clock_Ip.o \
@@ -113,6 +139,7 @@ OBJS += \
 ./RTD/src/Clock_Ip_ProgFreqSwitch.o \
 ./RTD/src/Clock_Ip_Selector.o \
 ./RTD/src/Clock_Ip_Specific.o \
+./RTD/src/DSPSS_Api.o \
 ./RTD/src/Det.o \
 ./RTD/src/Det_stub.o \
 ./RTD/src/Dio.o \
@@ -135,12 +162,16 @@ OBJS += \
 ./RTD/src/Flexio_Mcl_Ip_Irq.o \
 ./RTD/src/Flexio_Pwm_Ip.o \
 ./RTD/src/Flexio_Pwm_Ip_Irq.o \
+./RTD/src/Flexio_Uart_Ip.o \
+./RTD/src/Flexio_Uart_Ip_Irq.o \
 ./RTD/src/Igf_Port_Ip.o \
 ./RTD/src/IntCtrl_Ip.o \
 ./RTD/src/Lcu_Ip.o \
 ./RTD/src/Lcu_Ip_Hw_Access.o \
 ./RTD/src/Lcu_Ip_Irq.o \
 ./RTD/src/Lcu_Ip_Multipartition.o \
+./RTD/src/Lpuart_Uart_Ip.o \
+./RTD/src/Lpuart_Uart_Ip_Irq.o \
 ./RTD/src/Mcu.o \
 ./RTD/src/Mcu_Dem_Wrapper.o \
 ./RTD/src/Mcu_Ipw.o \
@@ -169,6 +200,7 @@ OBJS += \
 ./RTD/src/Pwm_Ipw.o \
 ./RTD/src/Pwm_Ipw_Irq.o \
 ./RTD/src/Ram_Ip.o \
+./RTD/src/SchM_Adc.o \
 ./RTD/src/SchM_BaseNXP.o \
 ./RTD/src/SchM_Dio.o \
 ./RTD/src/SchM_Mcl.o \
@@ -176,16 +208,28 @@ OBJS += \
 ./RTD/src/SchM_Platform.o \
 ./RTD/src/SchM_Port.o \
 ./RTD/src/SchM_Pwm.o \
+./RTD/src/SchM_Uart.o \
+./RTD/src/Sdadc_Ip.o \
+./RTD/src/Sdadc_Ip_Irq.o \
 ./RTD/src/Siul2_Dio_Ip.o \
 ./RTD/src/Siul2_Port_Ip.o \
 ./RTD/src/System_Ip.o \
 ./RTD/src/Trgmux_Ip.o \
 ./RTD/src/Trgmux_Ip_HwAcc.o \
-./RTD/src/Tspc_Port_Ip.o 
+./RTD/src/Tspc_Port_Ip.o \
+./RTD/src/Uart_Ipw.o 
 
 C_DEPS += \
+./RTD/src/Adc.d \
+./RTD/src/Adc_Ipw.d \
+./RTD/src/Adc_Ipw_Irq.d \
+./RTD/src/Adc_Sar_Ip.d \
+./RTD/src/Adc_Sar_Ip_Irq.d \
+./RTD/src/Bctu_Ip.d \
+./RTD/src/Bctu_Ip_Irq.d \
 ./RTD/src/CDD_Mcl.d \
 ./RTD/src/CDD_Mcl_Ipw.d \
+./RTD/src/CDD_Uart.d \
 ./RTD/src/Cache_Ip.d \
 ./RTD/src/Cache_Ip_HwAcc_ArmCoreMx.d \
 ./RTD/src/Clock_Ip.d \
@@ -203,6 +247,7 @@ C_DEPS += \
 ./RTD/src/Clock_Ip_ProgFreqSwitch.d \
 ./RTD/src/Clock_Ip_Selector.d \
 ./RTD/src/Clock_Ip_Specific.d \
+./RTD/src/DSPSS_Api.d \
 ./RTD/src/Det.d \
 ./RTD/src/Det_stub.d \
 ./RTD/src/Dio.d \
@@ -225,12 +270,16 @@ C_DEPS += \
 ./RTD/src/Flexio_Mcl_Ip_Irq.d \
 ./RTD/src/Flexio_Pwm_Ip.d \
 ./RTD/src/Flexio_Pwm_Ip_Irq.d \
+./RTD/src/Flexio_Uart_Ip.d \
+./RTD/src/Flexio_Uart_Ip_Irq.d \
 ./RTD/src/Igf_Port_Ip.d \
 ./RTD/src/IntCtrl_Ip.d \
 ./RTD/src/Lcu_Ip.d \
 ./RTD/src/Lcu_Ip_Hw_Access.d \
 ./RTD/src/Lcu_Ip_Irq.d \
 ./RTD/src/Lcu_Ip_Multipartition.d \
+./RTD/src/Lpuart_Uart_Ip.d \
+./RTD/src/Lpuart_Uart_Ip_Irq.d \
 ./RTD/src/Mcu.d \
 ./RTD/src/Mcu_Dem_Wrapper.d \
 ./RTD/src/Mcu_Ipw.d \
@@ -259,6 +308,7 @@ C_DEPS += \
 ./RTD/src/Pwm_Ipw.d \
 ./RTD/src/Pwm_Ipw_Irq.d \
 ./RTD/src/Ram_Ip.d \
+./RTD/src/SchM_Adc.d \
 ./RTD/src/SchM_BaseNXP.d \
 ./RTD/src/SchM_Dio.d \
 ./RTD/src/SchM_Mcl.d \
@@ -266,19 +316,23 @@ C_DEPS += \
 ./RTD/src/SchM_Platform.d \
 ./RTD/src/SchM_Port.d \
 ./RTD/src/SchM_Pwm.d \
+./RTD/src/SchM_Uart.d \
+./RTD/src/Sdadc_Ip.d \
+./RTD/src/Sdadc_Ip_Irq.d \
 ./RTD/src/Siul2_Dio_Ip.d \
 ./RTD/src/Siul2_Port_Ip.d \
 ./RTD/src/System_Ip.d \
 ./RTD/src/Trgmux_Ip.d \
 ./RTD/src/Trgmux_Ip_HwAcc.d \
-./RTD/src/Tspc_Port_Ip.d 
+./RTD/src/Tspc_Port_Ip.d \
+./RTD/src/Uart_Ipw.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes
 RTD/src/%.o: ../RTD/src/%.c
 	@echo 'Building file: $<'
 	@echo 'Invoking: Standard S32DS C Compiler'
-	arm-none-eabi-gcc "@RTD/src/CDD_Mcl.args" -MMD -MP -MF"$(@:%.o=%.d)" -MT"$@" -o "$@" "$<"
+	arm-none-eabi-gcc "@RTD/src/Adc.args" -MMD -MP -MF"$(@:%.o=%.d)" -MT"$@" -o "$@" "$<"
 	@echo 'Finished building: $<'
 	@echo ' '
 

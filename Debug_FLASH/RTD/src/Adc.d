@@ -44,6 +44,23 @@ RTD/src/Adc.o: ../RTD/src/Adc.c ../RTD/include/Adc.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Sar_Ip_Cfg.h \
  ../RTD/include/Adc_Sar_Ip_Types.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Sar_Ip_PBcfg.h \
+ ../RTD/include/Dma_Ip.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg.h \
+ ../RTD/include/Dma_Ip_Types.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Defines.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Devices.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_DeviceRegistersV3.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Reg_eSys.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/OsIf_Internal.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA_TCD.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_PBcfg.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h \
+ ../RTD/include/Bctu_Ip.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h \
+ ../RTD/include/Bctu_Ip_Types.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h \
  ../RTD/include/Det.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h \
  ../RTD/include/SchM_Adc.h \
@@ -97,6 +114,23 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Ipw_PBcfg.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Sar_Ip_Cfg.h:
 ../RTD/include/Adc_Sar_Ip_Types.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Sar_Ip_PBcfg.h:
+../RTD/include/Dma_Ip.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg.h:
+../RTD/include/Dma_Ip_Types.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Defines.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Devices.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_DeviceRegistersV3.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Reg_eSys.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/OsIf_Internal.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA_TCD.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_PBcfg.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h:
+../RTD/include/Bctu_Ip.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h:
+../RTD/include/Bctu_Ip_Types.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h:
 ../RTD/include/Det.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h:
 ../RTD/include/SchM_Adc.h:

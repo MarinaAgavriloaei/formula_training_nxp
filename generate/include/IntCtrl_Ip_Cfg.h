@@ -70,9 +70,13 @@ extern "C"{
 ==================================================================================================*/
 #define PLATFORM_START_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Platform_MemMap.h"
+/* Declaration of the configuration structure for Interrupt Controller (core related) */
+extern const IntCtrl_Ip_CtrlConfigType intCtrlConfig;
 /* Declaration of interrupt handlers 
  * NOTE: For application specific handlers, these functions must be implemented in the application code!
  */
+extern void LPUART_UART_IP_6_IRQHandler(void);
+extern void Dma0_Ch0_IRQHandler(void);
 #define PLATFORM_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Platform_MemMap.h"
 

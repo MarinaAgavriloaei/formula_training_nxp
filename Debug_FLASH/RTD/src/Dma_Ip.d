@@ -30,6 +30,7 @@ RTD/src/Dma_Ip.o: ../RTD/src/Dma_Ip.c ../RTD/include/Dma_Ip_Hw_Access.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA_TCD.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_PBcfg.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h \
  ../RTD/include/Dma_Ip_Devassert.h ../RTD/include/Dma_Ip_Types.h \
  ../RTD/include/Dma_Ip_Driver_State.h ../RTD/include/Dma_Ip_Irq.h \
  ../RTD/include/SchM_Mcl.h \
@@ -66,6 +67,7 @@ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_DMA_TCD.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_PBcfg.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcl_MemMap.h:
 ../RTD/include/Dma_Ip_Devassert.h:
 ../RTD/include/Dma_Ip_Types.h:
 ../RTD/include/Dma_Ip_Driver_State.h:

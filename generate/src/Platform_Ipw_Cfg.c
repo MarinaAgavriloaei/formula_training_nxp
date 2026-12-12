@@ -71,7 +71,7 @@ extern "C"{
 
 /* Definition of the configuration structure for Platform IPW */
 const Platform_Ipw_ConfigType ipwConfig = {
-    NULL_PTR,
+    &intCtrlConfig,
 };
 
 #define PLATFORM_STOP_SEC_CONFIG_DATA_UNSPECIFIED

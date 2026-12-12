@@ -39,6 +39,10 @@ extern "C"
 #include "Std_Types.h"
 #include "Mcal.h"
 
+#include "Flexio_Uart_Ip_CfgDefines.h"
+#if defined(UART_CHANNEL_0_USED) || defined(UART_CHANNEL_1_USED) || defined(UART_CHANNEL_2_USED) || defined(UART_CHANNEL_3_USED)|| defined(UART_CHANNEL_4_USED) || defined(UART_CHANNEL_5_USED) || defined(UART_CHANNEL_6_USED) || defined(UART_CHANNEL_7_USED)
+    #define FLEXIO_MCL_IP_USE_UART_MODULE
+#endif
 #include "Flexio_Pwm_Ip_CfgDefines.h"
 #if defined(PWM_CHANNEL_0_USED) || defined(PWM_CHANNEL_1_USED) || defined(PWM_CHANNEL_2_USED) || defined(PWM_CHANNEL_3_USED)|| defined(PWM_CHANNEL_4_USED) || defined(PWM_CHANNEL_5_USED) || defined(PWM_CHANNEL_6_USED) || defined(PWM_CHANNEL_7_USED)
     #define FLEXIO_MCL_IP_USE_PWM_MODULE

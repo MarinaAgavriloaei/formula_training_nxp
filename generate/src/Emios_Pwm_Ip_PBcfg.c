@@ -132,8 +132,8 @@ const Emios_Pwm_Ip_ChannelConfigType Emios_Pwm_Ip_I1_Ch12 =
             /* .CbFunction */       NULL_PTR,
             /* .CbParameter */      0U
                                 },
-    /* .PeriodCount */          30000U,
-    /* .DutyCycle */            15000U,
+    /* .PeriodCount */          60000U,
+    /* .DutyCycle */            30000U,
     /* .PhaseShift */           0U,
     /* .DeadTime */             0U,
     /* .TriggerPosition */      0U
