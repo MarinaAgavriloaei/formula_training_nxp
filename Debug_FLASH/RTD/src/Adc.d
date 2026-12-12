@@ -61,7 +61,7 @@ RTD/src/Adc.o: ../RTD/src/Adc.c ../RTD/include/Adc.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h \
  ../RTD/include/Bctu_Ip_Types.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h \
- ../RTD/include/Det.h \
+ ../RTD/include/Dma_Ip.h ../RTD/include/Det.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h \
  ../RTD/include/SchM_Adc.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Rte_MemMap.h
@@ -131,6 +131,7 @@ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h:
 ../RTD/include/Bctu_Ip_Types.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h:
+../RTD/include/Dma_Ip.h:
 ../RTD/include/Det.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h:
 ../RTD/include/SchM_Adc.h:

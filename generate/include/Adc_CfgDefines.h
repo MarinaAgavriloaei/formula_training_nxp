@@ -77,6 +77,11 @@ extern "C"{
 #define ADC_MULTIPARTITION_SUPPORT               (STD_OFF)
 
 /**
+* @brief          Maximum number of configured partitions.
+*/
+#define ADC_MAX_PARTITIONS_CFG              (1U)
+
+/**
 * @brief          Number of configured partitions.
 */
 #define ADC_MAX_PARTITIONS                  (1U)
@@ -160,6 +165,10 @@ extern "C"{
 #define ADC_DMA_SUPPORTED
 
 
+/**
+* @brief           Active DMA for CTU.
+*/
+#define ADC_CTU_DMA_SUPPORTED
 
 /**
 * @brief           Active DMA transfer notification.
@@ -226,12 +235,12 @@ extern "C"{
 /**
 * @brief           This switch is used to enable the hardware trigger Autosar Extension API for the CPR_RTD_00037, CPR_RTD_00038, CPR_RTD_00039, CPR_RTD_00040, CPR_RTD_00041.
 */
-#define ADC_ENABLE_CTUTRIG_NONAUTO_API            (STD_OFF)
+#define ADC_ENABLE_CTUTRIG_NONAUTO_API            (STD_ON)
 
 /**
 * @brief           Switch to enable/disable the API for the CPR-MCAL-726, CPR-MCAL-727, CPR-MCAL-728.
 */
-#define ADC_ENABLE_CTU_CONTROL_MODE_API           (STD_OFF)
+#define ADC_ENABLE_CTU_CONTROL_MODE_API           (STD_ON)
 /**
 * @brief           Switch to enable/disable the API for Tempsense.
 */
@@ -300,12 +309,12 @@ extern "C"{
 * @brief          Configuration Precompile variant.
 * @details        Configuration Precompile variant.
 */
-#define ADC_PRECOMPILE_SUPPORT                    (STD_OFF)
+#define ADC_PRECOMPILE_SUPPORT                    (STD_ON)
 
 /**
 * @brief          Development error detection enabled/disabled ((STD_ON)/(STD_OFF)).
 */
-#define ADC_DEV_ERROR_DETECT                      (STD_OFF)
+#define ADC_DEV_ERROR_DETECT                      (STD_ON)
 
 /**
 * @brief          Add/remove ((STD_ON)/(STD_OFF)) the service Adc_GetVersionInfo() from the code.
@@ -368,6 +377,7 @@ extern "C"{
 * @details         Values generated are the CTU Logical Unit ID selected from configurator.
 *                  These defines are recommended to be used with any CTU driver API that takes as input parameter Adc Unit.
 */
+#define BctuHwUnit_0                               (0U)
 
 /**
 * @brief          Adc channel id.

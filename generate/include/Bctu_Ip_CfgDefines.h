@@ -86,6 +86,7 @@ extern "C"{
 #define BCTU_IP_INSTANCE_COUNT                (1U)
 #define BCTU_IP_FIFO_COUNT                    (2U)
 #define BCTU_IP_INVALID_DMA_CHANNEL_ID        (0xFFU)
+#define BCTU_IP_DMA_SUPPORTED
 
 /**
 * @brief          Offset for ADC index when using BCTU IP

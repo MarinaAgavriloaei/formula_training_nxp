@@ -60,7 +60,9 @@ RTD/src/Mcu.o: ../RTD/src/Mcu.c \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Mcu_PBcfg.h \
  ../RTD/include/Mcu_EnvCfg.h ../RTD/include/Mcu_Ipw_Types.h \
  ../RTD/include/Clock_Ip_Types.h ../RTD/include/Power_Ip_Types.h \
- ../RTD/include/Ram_Ip_Types.h ../RTD/include/Mcu_Ipw.h
+ ../RTD/include/Ram_Ip_Types.h ../RTD/include/Mcu_Ipw.h \
+ ../RTD/include/Det.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Compiler.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Compiler_Cfg.h:
@@ -127,3 +129,5 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Mcu_PBcfg.h:
 ../RTD/include/Power_Ip_Types.h:
 ../RTD/include/Ram_Ip_Types.h:
 ../RTD/include/Mcu_Ipw.h:
+../RTD/include/Det.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h:

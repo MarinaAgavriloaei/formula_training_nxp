@@ -61,7 +61,7 @@ RTD/src/Adc_Ipw_Irq.o: ../RTD/src/Adc_Ipw_Irq.c ../RTD/include/Adc.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h \
  ../RTD/include/Bctu_Ip_Types.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h \
- ../RTD/include/Adc_Ipw_Irq.h
+ ../RTD/include/Dma_Ip.h ../RTD/include/Adc_Ipw_Irq.h
 ../RTD/include/Adc.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Cfg.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_CfgDefines.h:
@@ -128,4 +128,5 @@ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h:
 ../RTD/include/Bctu_Ip_Types.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h:
+../RTD/include/Dma_Ip.h:
 ../RTD/include/Adc_Ipw_Irq.h:

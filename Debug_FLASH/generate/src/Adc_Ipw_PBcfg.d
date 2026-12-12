@@ -36,7 +36,7 @@ generate/src/Adc_Ipw_PBcfg.o: ../generate/src/Adc_Ipw_PBcfg.c \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Sar_Ip_PBcfg.h \
  ../RTD/include/Adc_Sar_Ip_Types.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h \
- ../RTD/include/Bctu_Ip_Types.h \
+ ../RTD/include/Bctu_Ip_Types.h ../RTD/include/Dma_Ip.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg.h \
  ../RTD/include/Dma_Ip_Types.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Defines.h \
@@ -89,6 +89,7 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Adc_Sar_Ip_PBcfg
 ../RTD/include/Adc_Sar_Ip_Types.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h:
 ../RTD/include/Bctu_Ip_Types.h:
+../RTD/include/Dma_Ip.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg.h:
 ../RTD/include/Dma_Ip_Types.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dma_Ip_Cfg_Defines.h:

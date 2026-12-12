@@ -103,7 +103,7 @@ extern "C"{
 #define PWM_GET_OUTPUT_STATE_API                (STD_OFF)
 
 /** @brief        Switch to indicate that Pwm_SetDutyCycle API is supported */
-#define PWM_SET_DUTY_CYCLE_API                  (STD_OFF)
+#define PWM_SET_DUTY_CYCLE_API                  (STD_ON)
 
 /** @brief        Switch to indicate that Pwm_SetPeriodAndDuty API is supported */
 #define PWM_SET_PERIOD_AND_DUTY_API             (STD_OFF)
@@ -115,7 +115,7 @@ extern "C"{
 #define PWM_GET_CHANNEL_STATE_API               (STD_OFF)
 
 /** @brief        Switch to indicate that the notifications are supported */
-#define PWM_NOTIFICATION_SUPPORTED              (STD_OFF)
+#define PWM_NOTIFICATION_SUPPORTED              (STD_ON)
 
 /** @brief        Switch to indicate that the fault notifications are supported */
 #define PWM_FAULT_NOTIFICATION_SUPPORTED        (STD_OFF)

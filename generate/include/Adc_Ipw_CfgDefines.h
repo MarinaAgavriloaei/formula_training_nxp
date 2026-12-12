@@ -106,7 +106,7 @@ extern "C"{
 /**
  * @brief   Define the number of maximum CTU hardware unit configured
  */
-#define ADC_IPW_CTU_MAX_HW_UNITS_CFG            (0U)
+#define ADC_IPW_CTU_MAX_HW_UNITS_CFG            (1U)
 
 #define ADC_IPW_CTU_UNIT_0                      (0U)
 
@@ -118,6 +118,11 @@ extern "C"{
 * @brief           Bctu trigger mode is supported.
 */
 #define ADC_IPW_CTU_TRIGGER_MODE_SUPPORTED      (STD_ON)
+
+/**
+* @brief           Maximum number of hardware triggers configred for all groups.
+*/
+#define ADC_IPW_MAX_HARDWARE_TRIGGERS           (1U)
 
 /**
 * @brief           BCTU available/unavailable (STD_ON/STD_OFF).

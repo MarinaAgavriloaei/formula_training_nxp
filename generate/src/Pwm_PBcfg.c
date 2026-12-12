@@ -111,6 +111,9 @@ extern "C"{
 #include "Pwm_MemMap.h"
 
 
+/** @brief  Prototypes of PWM channels User Notifications */
+extern void Pwm_Notification_Ch0(void);
+
 #define PWM_STOP_SEC_CODE
 #include "Pwm_MemMap.h"
 
@@ -181,7 +184,8 @@ static const Pwm_ChannelConfigType Pwm_Channels_PB[PWM_PB_CFG_CHANNELS_COUNT] =
             16384U
         },
         /** @brief  The state of the channel output in idle mode */
-        PWM_HIGH
+        PWM_HIGH,
+        &Pwm_Notification_Ch0
     }
 };
 
@@ -193,6 +197,71 @@ const Pwm_ConfigType Pwm_Config =
     (Pwm_ChannelType)PWM_PB_CFG_CHANNELS_COUNT,
     /** @brief  Pointer to array of PWM channels */
     &Pwm_Channels_PB,
+#if (PWM_NOTIFICATION_SUPPORTED == STD_ON)
+    /** @brief  Hardware to logic channel map. Array containing a number of elements
+                equal to total number of available channels on all IP. */
+    {
+        /*---------------------eMIOS_0---------------------------*/
+        (Pwm_ChannelType)255,            /* Emios_0_0 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_1 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_2 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_3 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_4 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_5 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_6 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_7 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_8 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_9 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_10 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_11 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_12 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_13 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_14 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_15 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_16 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_17 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_18 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_19 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_20 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_21 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_22 unused */
+        (Pwm_ChannelType)255,            /* Emios_0_23 unused */
+        /*---------------------eMIOS_1---------------------------*/
+        (Pwm_ChannelType)255,            /* Emios_1_0 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_1 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_2 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_3 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_4 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_5 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_6 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_7 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_8 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_9 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_10 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_11 unused */
+        (Pwm_ChannelType)0,            /* Emios_1_12 */
+        (Pwm_ChannelType)255,            /* Emios_1_13 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_14 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_15 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_16 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_17 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_18 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_19 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_20 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_21 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_22 unused */
+        (Pwm_ChannelType)255,            /* Emios_1_23 unused */
+        /*---------------------Flexio_0---------------------------*/
+        (Pwm_ChannelType)255,            /* Flexio_0_0 unused */
+        (Pwm_ChannelType)255,            /* Flexio_0_1 unused */
+        (Pwm_ChannelType)255,            /* Flexio_0_2 unused */
+        (Pwm_ChannelType)255,            /* Flexio_0_3 unused */
+        (Pwm_ChannelType)255,            /* Flexio_0_4 unused */
+        (Pwm_ChannelType)255,            /* Flexio_0_5 unused */
+        (Pwm_ChannelType)255,            /* Flexio_0_6 unused */
+        (Pwm_ChannelType)255            /* Flexio_0_7 unused */
+    }
+#endif
 };
 
 

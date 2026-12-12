@@ -229,7 +229,7 @@ extern "C"{
 #define MCL_DEM_IS_AVAILABLE                       STD_OFF
 
 
-#define MCL_DET_IS_AVAILABLE                       STD_OFF
+#define MCL_DET_IS_AVAILABLE                       STD_ON
 /*-----------------------------------------------/
 /  DMA                                           /
 /-----------------------------------------------*/
@@ -292,7 +292,7 @@ extern "C"{
 /  PRECOMPILE                                    /
 /-----------------------------------------------*/
 
-#define MCL_PRECOMPILE_SUPPORT                STD_OFF
+#define MCL_PRECOMPILE_SUPPORT                STD_ON
 
 
 /*==================================================================================================

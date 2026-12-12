@@ -73,7 +73,10 @@ RTD/src/CDD_Mcl.o: ../RTD/src/CDD_Mcl.c ../RTD/include/CDD_Mcl.h \
  ../RTD/include/CDD_Mcl_Ipw.h ../RTD/include/Lcu_Ip.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Lcu_Ip_Cfg.h \
  ../RTD/include/Lcu_Ip_Types.h ../RTD/include/CDD_Mcl_Irq.h \
- ../RTD/include/Emios_Mcl_Ip_Irq.h
+ ../RTD/include/Emios_Mcl_Ip_Irq.h ../RTD/include/Emios_Pwm_Ip_Irq.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Pwm_MemMap.h \
+ ../RTD/include/Det.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h
 ../RTD/include/CDD_Mcl.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/CDD_Mcl_Cfg.h:
 ../RTD/include/Mcl_Types.h:
@@ -153,3 +156,7 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Lcu_Ip_Cfg.h:
 ../RTD/include/Lcu_Ip_Types.h:
 ../RTD/include/CDD_Mcl_Irq.h:
 ../RTD/include/Emios_Mcl_Ip_Irq.h:
+../RTD/include/Emios_Pwm_Ip_Irq.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Pwm_MemMap.h:
+../RTD/include/Det.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h:

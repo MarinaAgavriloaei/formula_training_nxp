@@ -112,10 +112,13 @@ extern "C"
 #define DMA_LOGIC_INST_0    ((uint32)0U)
 
 /* Number Of Configured Logic Channels */
-#define DMA_IP_NOF_CFG_LOGIC_CHANNELS   ((uint32)1U)
+#define DMA_IP_NOF_CFG_LOGIC_CHANNELS   ((uint32)2U)
 
 /* Logic Channel 0 */
 #define DMA_LOGIC_CH_0      ((uint8)0U)
+
+/* Logic Channel 1 */
+#define DMA_LOGIC_CH_1      ((uint8)1U)
 
 #define MCL_START_SEC_CONFIG_DATA_UNSPECIFIED
 /* @violates @ref Mcl_Dma_h_REF_1 MISRA 2012 Required Directive 4.10, Precautions shall be taken in order to prevent the contents of a header file being included more than once. */

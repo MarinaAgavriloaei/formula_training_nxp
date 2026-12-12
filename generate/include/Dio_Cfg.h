@@ -191,9 +191,9 @@ extern "C"{
 #endif
 
 /**
-* @brief          Dio driver Link-time configuration switch.
+* @brief          Dio driver Pre-Compile configuration switch.
 */
-#define DIO_LINKTIME_SUPPORT
+#define DIO_PRECOMPILE_SUPPORT
 
 /**
 * @brief List of identifiers for each of the SIUL2 instances on the platform

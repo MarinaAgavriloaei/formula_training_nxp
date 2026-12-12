@@ -92,8 +92,6 @@ extern "C"{
 #define PWM_START_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Pwm_MemMap.h"
 
-#define PWM_CONFIG_PB \
-        extern const Pwm_ConfigType Pwm_Config;
 
 #define PWM_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Pwm_MemMap.h"

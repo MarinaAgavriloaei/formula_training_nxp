@@ -96,6 +96,8 @@ extern "C"{
 #define PWM_START_SEC_CODE
 #include "Pwm_MemMap.h"
 
+/** @brief  Prototypes of Emios channels User Notifications */
+extern void Pwm_Ipw_EmiosNotification(uint8 Channel);
 
 #define PWM_STOP_SEC_CODE
 #include "Pwm_MemMap.h"
@@ -127,10 +129,10 @@ const Emios_Pwm_Ip_ChannelConfigType Emios_Pwm_Ip_I1_Ch12 =
     /* .InternalPsAlternate */  EMIOS_PWM_IP_CLOCK_DIV_2,
     /* .InternalPsSrc */        EMIOS_PWM_IP_PS_SRC_MODULE_CLOCK,
     /* .OutputPolarity */       EMIOS_PWM_IP_ACTIVE_LOW,
-    /* .IrqMode */              EMIOS_PWM_IP_NOTIFICATION_DISABLED,
+    /* .IrqMode */              EMIOS_PWM_IP_INTERRUPT_REQUEST,
     /* .UserCallback */         {
-            /* .CbFunction */       NULL_PTR,
-            /* .CbParameter */      0U
+            /* .CbFunction */       &Pwm_Ipw_EmiosNotification,
+            /* .CbParameter */      (uint8)36U
                                 },
     /* .PeriodCount */          60000U,
     /* .DutyCycle */            30000U,

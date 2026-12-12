@@ -144,7 +144,7 @@ const Lpuart_Uart_Ip_UserConfigType Lpuart_Uart_Ip_xHwConfigPB_0 =
     /* Actual baudrate */
     115384U,
     /* Baudrate mantissa*/
-    40U,
+    10U,
     /* Baudrate Divisor*/
     26U,
     /* Parity type */

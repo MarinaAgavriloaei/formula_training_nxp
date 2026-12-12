@@ -94,7 +94,7 @@ extern "C"{
 * @brief            Detection and reporting of development errors(API parameter checking) at IP level shall be pre compile time configurable.
 * @implements RAM_IP_DEV_ERROR_DETECT_Define
 */
-#define RAM_IP_DEV_ERROR_DETECT            (STD_OFF)
+#define RAM_IP_DEV_ERROR_DETECT            (STD_ON)
 
 #define RAM_IP_TIMEOUT_TYPE                (OSIF_COUNTER_DUMMY)
 

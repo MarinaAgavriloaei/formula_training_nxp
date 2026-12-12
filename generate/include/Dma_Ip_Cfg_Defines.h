@@ -132,7 +132,7 @@ extern "C"
 /-------------------------------------------------------*/
 #define DMA_IP_HWV3_LOC_GLOBAL_PARAM_LIST_DIMENSION    ((uint32)11U)
 #define DMA_IP_DMA_TOTAL_NOF_LOGIC_INST             ((uint32)1U)
-#define DMA_IP_DMA_TOTAL_NOF_LOGIC_CHANNEL          ((uint32)1U)
+#define DMA_IP_DMA_TOTAL_NOF_LOGIC_CHANNEL          ((uint32)2U)
 
 /*-----------------------------------------------/
 /  DMA HARDWARE INSTANCES                        /

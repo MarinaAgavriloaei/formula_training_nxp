@@ -29,6 +29,8 @@ RTD/src/Ram_Ip.o: ../RTD/src/Ram_Ip.c ../RTD/include/Ram_Ip.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Ram_Ip_PBcfg.h \
  ../RTD/include/Ram_Ip_Types.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcu_MemMap.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Devassert.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h \
  ../RTD/include/OsIf.h ../RTD/include/OsIf_Internal.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/BaseNXP_MemMap.h
 ../RTD/include/Ram_Ip.h:
@@ -62,6 +64,8 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Ram_Ip_Cfg.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Ram_Ip_PBcfg.h:
 ../RTD/include/Ram_Ip_Types.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcu_MemMap.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Devassert.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h:
 ../RTD/include/OsIf.h:
 ../RTD/include/OsIf_Internal.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/BaseNXP_MemMap.h:

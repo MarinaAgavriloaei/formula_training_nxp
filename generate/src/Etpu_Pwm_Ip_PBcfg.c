@@ -97,6 +97,8 @@ extern "C"
 #define PWM_START_SEC_CODE
 #include "Pwm_MemMap.h"
 
+/** @brief  Prototypes of Etpu channels User Notifications */
+extern void Pwm_Ipw_EtpuNotification(uint8 Channel);
 
 #define PWM_STOP_SEC_CODE
 #include "Pwm_MemMap.h"

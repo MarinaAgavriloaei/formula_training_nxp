@@ -82,6 +82,16 @@ extern "C"{
     #error "EMIOS_1_CH_12 channel cannot be used by Pwm. Channel locked by another driver!"
 #endif
 
+/**
+* @brief        Macros used to enable ISR for eMIOS channel
+*
+*/
+#define PWM_EMIOS_1_CH_12_ISR_USED
+
+#ifndef EMIOS_1_CH_12_ISR_USED
+    #define EMIOS_1_CH_12_ISR_USED
+#endif
+
 
 /**
 * @brief        Macro to indicate that PWM driver can support call IP layer directly or must be using HLD (Autosar mode).

@@ -85,6 +85,7 @@ outputs:
 - {id: TSENSE0_CLK.outFreq, value: 30 MHz}
 - {id: WKPU0_CLK.outFreq, value: 30 MHz}
 settings:
+- {id: ClockIpDevErrorDetect, value: Enabled}
 - {id: CORE_MFD.scale, value: '120', locked: true}
 - {id: CORE_PLLODIV_0_DE, value: Enabled}
 - {id: CORE_PLLODIV_1_DE, value: Enabled}

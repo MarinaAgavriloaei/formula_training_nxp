@@ -168,8 +168,6 @@ extern "C"{
 *                                           DEFINES AND MACROS
 ==================================================================================================*/
 
-#define MCU_CONFIG_EXT \
-    MCU_CONFIG_PB
 
 /**
 * @brief      Specifies the InstanceId of this module instance.
@@ -256,7 +254,7 @@ extern "C"{
 * @brief            Pre-processor switch for enabling the default error detection and reporting to the DET.
 *                   The detection of default errors is configurable (ON / OFF) at pre-compile time.
 */
-#define MCU_DEV_ERROR_DETECT   (STD_OFF)
+#define MCU_DEV_ERROR_DETECT   (STD_ON)
 /**
 * @brief            Pre-processor switch to enable/disable the API to read out the modules version information.
 */
@@ -404,7 +402,7 @@ extern "C"{
 /**
 * @brief            Pre-compile Support.
 */
-#define MCU_PRECOMPILE_SUPPORT (STD_OFF)
+#define MCU_PRECOMPILE_SUPPORT (STD_ON)
 
 #ifdef MCU_GET_MIDR_API
   #if (MCU_GET_MIDR_API == STD_ON)

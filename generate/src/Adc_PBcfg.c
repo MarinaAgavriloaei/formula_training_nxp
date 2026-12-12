@@ -252,11 +252,11 @@ static const uint16 Adc_au16GroupIdToIndexMap[ADC_MAX_GROUPS] =
 #include "Adc_MemMap.h"
 
 /**
-* @brief         Array contains UserId used for .
-* @details       Array contains UserId used for .
+* @brief         Array contains UserId of Partition.
+* @details       Array contains UserId of Partition.
 *
 */
-static const uint8 Adc_Partition_Assignment[1] =
+static const uint8 Adc_u8AdcEcucPartition[ADC_MAX_PARTITIONS_CFG] =
 {
     (uint8)(0UL)
 };
@@ -267,12 +267,8 @@ static const uint8 Adc_Partition_Assignment[1] =
 #define ADC_START_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Adc_MemMap.h"
 
-/* VariantPostBuild or more than 1 configured variant */
+/* VariantPreCompile/LinkTime and at most 1 configured variant */
 /* No ADC configured Ecuc Partitions */
-
-/**
-* @brief          ADC driver Configuration structure.
-*/
 const Adc_ConfigType Adc_Config =
 {
     &AdcIpwCfg, /* AdcIpwConfigPtr */
@@ -284,11 +280,16 @@ const Adc_ConfigType Adc_Config =
     /** @brief Configuration UserId */
     (uint8)(0U), /* UserId */
     /**< @brief Array contains UserId */
-    Adc_Partition_Assignment, /* AssignmentPartitionPtr */
+    Adc_u8AdcEcucPartition, /* AssignmentPartitionPtr */
     /**< @brief Number of partitions */
-    (uint8)1UL /* AssignedPartitionCount */
+    (uint8)ADC_MAX_PARTITIONS_CFG /* AssignedPartitionCount */
 };
 
+
+const Adc_ConfigType * const Adc_ConfigVariantPredefined[ADC_MAX_PARTITIONS] =
+{
+    &Adc_Config
+};
 #define ADC_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Adc_MemMap.h"
 

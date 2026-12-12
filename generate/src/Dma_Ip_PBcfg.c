@@ -168,6 +168,29 @@ static const Dma_Ip_GlobalConfigType LogicChannel0GlobalConfigPB =
 		/* boolean DisPreempt; */            (boolean)FALSE,
 	}, /* Priority */
 };
+/* DMA Logic Channel 1 */
+static const Dma_Ip_GlobalConfigType LogicChannel1GlobalConfigPB =
+{
+	{
+		/* boolean EnMasterIdReplication; */ (boolean)FALSE,
+		/* boolean EnBufferedWrites; */      (boolean)FALSE,
+	}, /* Control */
+	{
+		/* boolean EnRequest; */             (boolean)TRUE,
+	}, /* Request */
+	{
+		/* boolean EnErrorInt; */            (boolean)FALSE,
+	}, /* Interrupt */
+	{
+		/* uint8 SwapSize; */                (uint8)0U,
+	}, /* Swap */
+	{
+		/* uint8 Group; */                   DMA_IP_GROUP_PRIO0,
+		/* uint8 Level; */                   DMA_IP_LEVEL_PRIO0,
+		/* boolean EnPreemption; */          (boolean)FALSE,
+		/* boolean DisPreempt; */            (boolean)FALSE,
+	}, /* Priority */
+};
 
 #define MCL_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 /* @violates @ref Mcl_Dma_h_REF_1 MISRA 2012 Required Directive 4.10, Precautions shall be taken in order to prevent the contents of a header file being included more than once. */
@@ -210,9 +233,25 @@ static const Dma_Ip_LogicChannelConfigType LogicChannel0ConfigPB =
 		NULL_PTR,
 };
 
-static const Dma_Ip_LogicChannelConfigType * const Dma_Ip_paxLogicChannelConfigArrayPB[1] =
+static const Dma_Ip_LogicChannelConfigType LogicChannel1ConfigPB = 
+{
+		{
+				/* uint32 LogicChId; */               DMA_LOGIC_CH_1,
+				/* uint8 HwVersId; */                 DMA_IP_HARDWARE_VERSION_3,
+				/* uint8 HwInst; */                   DMA_IP_HW_INST_0,
+				/* uint8 HwChId; */                   DMA_IP_HW_CH_1,
+				/* Dma_Ip_Callback IntCallback; */    NULL_PTR,
+				/* Dma_Ip_Callback ErrIntCallback; */ NULL_PTR,
+		}, /* Dma_Ip_LogicChannelIdType */
+		&LogicChannel1GlobalConfigPB,
+		NULL_PTR,
+		NULL_PTR,
+};
+
+static const Dma_Ip_LogicChannelConfigType * const Dma_Ip_paxLogicChannelConfigArrayPB[2] =
 {
 		&LogicChannel0ConfigPB,
+		&LogicChannel1ConfigPB,
 };
 
 #define MCL_STOP_SEC_CONFIG_DATA_UNSPECIFIED
@@ -226,6 +265,9 @@ static const Dma_Ip_LogicChannelConfigType * const Dma_Ip_paxLogicChannelConfigA
 /* DMA Hardware Channel 0 */
 static Dma_Ip_HwChannelStateType HwChannel0StatePB;
 
+/* DMA Hardware Channel 1 */
+static Dma_Ip_HwChannelStateType HwChannel1StatePB;
+
 #define MCL_STOP_SEC_VAR_CLEARED_UNSPECIFIED_NO_CACHEABLE
 /* @violates @ref Mcl_Dma_h_REF_1 MISRA 2012 Required Directive 4.10, Precautions shall be taken in order to prevent the contents of a header file being included more than once. */
 #include "Mcl_MemMap.h"
@@ -235,9 +277,10 @@ static Dma_Ip_HwChannelStateType HwChannel0StatePB;
 #include "Mcl_MemMap.h"
 
 /* DMA Hardware Channel State and DMA Logic Channel Configuration Array */
-static Dma_Ip_HwChannelStateType * Dma_Ip_paxHwChannelStateArrayPB[1] =
+static Dma_Ip_HwChannelStateType * Dma_Ip_paxHwChannelStateArrayPB[2] =
 {
 		&HwChannel0StatePB,
+		&HwChannel1StatePB,
 };
 
 #define MCL_STOP_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
@@ -256,7 +299,7 @@ const Dma_Ip_InitType Dma_Ip_xDmaInitPB =
 		/* const Dma_Ip_LogicChannelConfigType * const * LogicChConfigArray */       &Dma_Ip_paxLogicChannelConfigArrayPB[0U],     /* Static */
 		/* const Dma_Ip_LogicInstanceConfigType * const LogicInstConfigArray   */    &Dma_Ip_xLogicInstanceResetConfig,          /* Static */
 		/* const Dma_Ip_LogicInstanceConfigType * const  * LogicInstConfigArray */   &Dma_Ip_paxLogicInstanceConfigArrayPB[0U],    /* Static */
-		/* const uint8 NumOfLogicChannel   */                                        1U,
+		/* const uint8 NumOfLogicChannel   */                                        2U,
 		/* const uint8 NumOfLogicInstance */                                         1U,
 };
 #define MCL_STOP_SEC_CONFIG_DATA_UNSPECIFIED

@@ -192,7 +192,12 @@ src/main.o: ../src/main.c \
  ../RTD/include/Flexio_Uart_Ip_Types.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Uart_Ip_Defines.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_FLEXIO.h \
- ../RTD/include/Uart_Types.h ../RTD/include/Uart_Ipw.h
+ ../RTD/include/Uart_Types.h ../RTD/include/Uart_Ipw.h \
+ ../RTD/include/Bctu_Ip.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h \
+ ../RTD/include/Bctu_Ip_Types.h \
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h \
+ ../RTD/include/Dma_Ip.h
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Compiler.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Compiler_Cfg.h:
@@ -402,3 +407,8 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Flexio_Uart_Ip_D
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/S32K312_FLEXIO.h:
 ../RTD/include/Uart_Types.h:
 ../RTD/include/Uart_Ipw.h:
+../RTD/include/Bctu_Ip.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_Cfg.h:
+../RTD/include/Bctu_Ip_Types.h:
+C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Bctu_Ip_PBcfg.h:
+../RTD/include/Dma_Ip.h:

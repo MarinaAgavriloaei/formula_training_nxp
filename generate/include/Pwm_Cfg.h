@@ -152,7 +152,7 @@ extern "C"{
 * @brief        Pre-compile configuration constants
 *
 */
-#define PWM_PRECOMPILE_SUPPORT                  (STD_OFF)
+#define PWM_PRECOMPILE_SUPPORT                  (STD_ON)
 
 /** @brief        Switch to indicate that Pwm_SetClockMode API is supported */
 #define PWM_VERSION_INFO_API                    (STD_OFF)
@@ -230,15 +230,6 @@ extern "C"{
 /*==================================================================================================
 *                                  GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
-#define PWM_START_SEC_CONFIG_DATA_UNSPECIFIED
-#include "Pwm_MemMap.h"
-
-/** @brief Post Build configuration constants */
-#define PWM_CONFIG_EXTERNAL \
-                PWM_CONFIG_PB
-
-#define PWM_STOP_SEC_CONFIG_DATA_UNSPECIFIED
-#include "Pwm_MemMap.h"
 
 /*==================================================================================================
 *                                       FUNCTION PROTOTYPES

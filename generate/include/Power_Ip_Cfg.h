@@ -97,7 +97,7 @@ extern "C"{
 * @brief            Detection and reporting of development errors(API parameter checking) at IP level shall be pre compile time configurable.
 * @implements POWER_IP_DEV_ERROR_DETECT_Define
 */
-#define POWER_IP_DEV_ERROR_DETECT            (STD_OFF)
+#define POWER_IP_DEV_ERROR_DETECT            (STD_ON)
 
 #define POWER_IP_TIMEOUT_TYPE                (OSIF_COUNTER_DUMMY)
 

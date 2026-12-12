@@ -242,7 +242,7 @@ const Adc_Ipw_Config AdcIpwCfg =
     { AdcIpwChannelConfig_0, NULL_PTR }, /* AdcIpwChannelConfig */
 #if (ADC_IPW_BCTU_AVAILABLE == STD_ON)
     { &BctuIpConfigTriggerMode_0 }, /* CtuConfigTriggerMode */
-    { NULL_PTR }, /* CtuConfigControlMode */
+    { &BctuIpConfigControlMode_0 }, /* CtuConfigControlMode */
 #endif /* (ADC_IPW_BCTU_AVAILABLE == STD_ON) */
 #if ((ADC_IPW_CTU_TRIGGER_MODE_SUPPORTED == STD_ON) && ((ADC_IPW_BCTU_AVAILABLE == STD_ON) || (ADC_IPW_CTU_AVAILABLE == STD_ON)))
     { 0U, 0U }, /* CtuListStartIndex */
@@ -275,9 +275,12 @@ const Adc_Ipw_Config AdcIpwCfg =
         { STD_ON, STD_OFF }, /* AdcHwUnitArr */
         { 0U, ADC_IPW_INVALID_LOGICAL_UNIT_ID }, /* HwLogicalId */
 #if (ADC_ENABLE_CTU_CONTROL_MODE_API == STD_ON)
-        {  }, /* CtuLogToPhyId */
-        { ADC_IPW_INVALID_LOGICAL_UNIT_ID }, /* CtuPhyToLogId */
+        { 0U }, /* CtuLogToPhyId */
+        { 0U }, /* CtuPhyToLogId */
 #endif /* (ADC_ENABLE_CTU_CONTROL_MODE_API == STD_ON) */
+#if (ADC_ENABLE_CTUTRIG_NONAUTO_API == STD_ON)
+        { 36U } /* HwTriggIndex */
+#endif /* (ADC_ENABLE_CTUTRIG_NONAUTO_API == STD_ON) */
     }
 };
 

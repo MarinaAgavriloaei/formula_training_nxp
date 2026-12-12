@@ -68,8 +68,12 @@ RTD/src/Mcu_Ipw.o: ../RTD/src/Mcu_Ipw.c ../RTD/include/Mcu_Ipw.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Power_Ip_Cfg.h \
  ../RTD/include/Power_Ip_CortexM7.h ../RTD/include/Ram_Ip.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Ram_Ip_Cfg.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Devassert.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h \
  ../RTD/include/Clock_Ip.h \
- C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Clock_Ip_Cfg.h
+ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Clock_Ip_Cfg.h \
+ ../RTD/include/Det.h \
+ C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h
 ../RTD/include/Mcu_Ipw.h:
 ../RTD/include/Mcu_Ipw_Types.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Mcu_Cfg.h:
@@ -144,5 +148,9 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Power_Ip_Cfg.h:
 ../RTD/include/Power_Ip_CortexM7.h:
 ../RTD/include/Ram_Ip.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Ram_Ip_Cfg.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Devassert.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h:
 ../RTD/include/Clock_Ip.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Clock_Ip_Cfg.h:
+../RTD/include/Det.h:
+C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Det_MemMap.h:

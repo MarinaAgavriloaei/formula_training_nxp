@@ -86,8 +86,6 @@ extern "C"{
 *                                      DEFINES AND MACROS
 ==================================================================================================*/
 
-#define ADC_CONFIG_PB \
- extern const Adc_ConfigType Adc_Config;\
 /**
 * @brief           Number of channels configured for each group.
 *
@@ -103,7 +101,19 @@ extern "C"{
 
 
 
+/**
+* @brief           Symbolic names of CTU trigger control index with encoded value.
+* @details         Bit fields [15-8]: The CTU Logical Unit Id
+*                  Bit fields [7-0]: Trigger Control index in CTU unit.
+*/
+#define BctuHwUnit_0_BctuTrigConfig_0             (0x24U)
 
+/**
+* @brief           Symbolic names of FIFO index with encoded value.
+* @details         Bit fields [15-8]: The CTU Logical Unit Id
+*                  Bit fields [7-0]: FIFO index in CTU unit.
+*/
+#define BctuHwUnit_0_BctuResultFifos_0           (0x0U)
 
 
 /*==================================================================================================

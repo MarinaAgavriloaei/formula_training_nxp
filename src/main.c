@@ -42,10 +42,17 @@ extern "C"{
 #include "CDD_Mcl.h"
 #include "Adc.h"
 #include "CDD_Uart.h"
-#include "OsIf.h"
+#include "Bctu_Ip.h"
+
 //buffer in ram pentru transferul DMA
 __attribute__((aligned(4))) volatile uint16 AdcDmaBuffer[1] = {0};
 uint8 UartMsg[64];
+//extern volatile uint32 BctuDmaFifo1[1];
+
+void Pwm_Notification_Ch0(void)
+{
+	/* Functie ceruta de AUTOSAR cand PwmNotificationSupported e activ*/
+}
 
 static uint16 AppendUint(uint8 *buf, uint16 index, uint32 val)
 {
@@ -89,7 +96,7 @@ static uint16 AppendText(uint8 *buf, uint16 index, const char *str)
 int main(void)
 {
 	    /* Initialize the Mcu driver */
-	    Mcu_Init(&Mcu_Config);
+	    Mcu_Init(NULL_PTR);
 
 	    /* Initialize the clock tree and apply PLL as system clock */
 	    Mcu_InitClock(McuClockSettingConfig_0);
@@ -102,25 +109,40 @@ int main(void)
 
 		Port_Init(NULL_PTR);//NULL-PTR pentru modelul precompile
 		Platform_Init(NULL_PTR);
-		Mcl_Init(&Mcl_Config);
+		Mcl_Init(NULL_PTR);
 		/*Pwm config, receives configuration pointer*/
-		Pwm_Init(&Pwm_Config);
-		Adc_Init(&Adc_Config);
+		Pwm_Init(NULL_PTR);
+		Pwm_EnableNotification(PwmChannel_0, PWM_RISING_EDGE);
+		Adc_Init(NULL_PTR);
 		Uart_Init(NULL_PTR);
 
 		Adc_SetupResultBuffer(AdcGroup_0, (Adc_ValueGroupType*)AdcDmaBuffer);
 		//porneste declansarea hardware pwm->bctu->Adc0_s8->dma
 		Adc_EnableHardwareTrigger(AdcGroup_0);
-		OsIf_Init(NULL_PTR);
-		uint32 lastTime = OsIf_GetCounter(OSIF_COUNTER_DUMMY);
-		uint32 timeoutTicks = OsIf_MicrosToTicks(100000U, OSIF_COUNTER_DUMMY);//100.000 us = 1000 ms
+		Adc_EnableCTUTrigger(AdcGroup_0, AdcHwTrigger_0);
+		Adc_EnableCtuControlMode(0U);
+
+
+
 
 
 		//12 biti pe adc0 deci de la 0 la 4095
 		while(1){
-			if(OsIf_GetElapsed(&lastTime, OSIF_COUNTER_DUMMY) >= timeoutTicks){
+			/* Citeste direct rezultatul convertit de ADC0 din BCTU (instanta 0, ADC 0) */
+			uint16 value = Bctu_Ip_GetConvData(0U, 0U) & 0x0FFFU;//0-4096
+			//mapare adc 0..4096 pe pwm autosar 0 0x8000
+			uint16 dutyCycle = (uint16)(value * 8U);
+			if(dutyCycle < 0x0010U)
+			{
+				dutyCycle = 0x0010U;
+			}
+			else if(dutyCycle >0x7FF0U)
+			{
+				dutyCycle=0x7FF0U;
+			}
+			Pwm_SetDutyCycle(PwmChannel_0, dutyCycle);
+
 				//AdcDmaBuffer[0] actualizat de Dma la 100HZ
-				uint16 value = AdcDmaBuffer[0]& 0x0FFFU;//0-4096
 				uint32 voltage_mv = ((uint32)value * 5000U) / 4095U;
 				uint16 len=0;
 				len= AppendText(UartMsg, len,"ADC0:");
@@ -133,7 +155,7 @@ int main(void)
 				//asteapta finalizare intrerupere LPUART6_IRQn
 				uint32 bytesRemaining = 0U;
 				while(Uart_GetStatus(0U, &bytesRemaining, UART_SEND) == UART_STATUS_OPERATION_ONGOING){};
-			}
+				for (volatile uint32 delay = 0U; delay < 1500000U; delay++) {}
 		}
 }
 

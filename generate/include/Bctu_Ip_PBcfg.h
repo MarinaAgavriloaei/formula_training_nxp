@@ -113,6 +113,17 @@ extern "C"{
 *                                GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
 
+#define ADC_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
+#include "Adc_MemMap.h"
+/*
+* @brief        Bctu User Dma Fifo Buffers.
+* @details      Dma will transfer data from Fifo to this buffer.
+                This is Raw Data from Fifo, user should mask to get expected value.
+*/
+extern uint32 BctuDmaFifo1[1]; /* Used to store raw data from BCTU_FIFO1 of BCTU0 */
+#define ADC_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
+#include "Adc_MemMap.h"
+
 #define ADC_START_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Adc_MemMap.h"
 
@@ -120,6 +131,11 @@ extern "C"{
 * @brief     Bctu Ip Config for Triggered Mode configuration BCTU HW instance 0 variant  .
 */
 extern const Bctu_Ip_ConfigType BctuIpConfigTriggerMode_0;
+
+/**
+* @brief     Bctu Ip Config for Control Mode configuration logical id 0 variant  .
+*/
+extern const Bctu_Ip_ConfigType BctuIpConfigControlMode_0;
 
 #define ADC_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Adc_MemMap.h"

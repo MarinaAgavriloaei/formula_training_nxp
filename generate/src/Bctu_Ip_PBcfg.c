@@ -80,6 +80,25 @@ extern "C"{
 *                                 GLOBAL VARIABLE DECLARATIONS
 ==================================================================================================*/
 
+#define ADC_START_SEC_VAR_CLEARED_32_NO_CACHEABLE
+#include "Adc_MemMap.h"
+/*
+* @brief        Bctu User Dma Fifo Buffers.
+* @details      Dma will transfer data from Fifo to this buffer.
+                This is Raw Data from Fifo, user should mask to get expected value.
+*/
+uint32 BctuDmaFifo1[1]; /* Used to store raw data from BCTU_FIFO1 of BCTU0 */
+#define ADC_STOP_SEC_VAR_CLEARED_32_NO_CACHEABLE
+#include "Adc_MemMap.h"
+
+#define ADC_START_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
+#include "Adc_MemMap.h"
+/*
+* @brief        Internal DMA Buffer for Option 1.
+*/
+uint32 * DmaBufferBctu0Fifo1 = BctuDmaFifo1; /* Internal DMA buffer for BCTU_FIFO1 of BCTU0 */
+#define ADC_STOP_SEC_VAR_INIT_UNSPECIFIED_NO_CACHEABLE
+#include "Adc_MemMap.h"
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
 ==================================================================================================*/
@@ -94,6 +113,42 @@ extern "C"{
 
 #define ADC_START_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Adc_MemMap.h"
+
+/**
+* @brief     Bctu Ip Internal Triggers Config for Control Mode configuration logical id 0 variant   .
+*/
+static const Bctu_Ip_TrigConfigType BctuIpControlModeInternalTriggers_0[] =
+{
+    {
+        36U, /* TrigIndex - AdcHwTrigger_0 */
+        (boolean)FALSE, /* LoopEn */
+        BCTU_IP_DATA_DEST_FIFO1, /* DataDest */
+        (boolean)TRUE, /* HwTriggersEn */
+        BCTU_IP_TRIG_TYPE_SINGLE, /* TrigType */
+        1U, /* AdcTargetMask */
+        32U /* AdcChanOrListStart - Adc channel ID, because trigger is configured in single mode */
+    }
+};
+
+/**
+* @brief     Bctu Ip Bctu Fifos Config for Control Mode configuration logical id 0 variant  .
+*/
+static const Bctu_Ip_FifoConfigType BctuIpResultFifos_0[] =
+{
+    /* Configuration for BCTU_FIFO1 */
+    {
+        0U, /* FifoIndex */
+        0U, /* WatermarkValue */
+        (boolean)TRUE, /* FifoDmaRawEnable */
+        (boolean)TRUE, /* FifoDmaEnable */
+        DMA_LOGIC_CH_1, /* FifoDmaChannel */
+        &DmaBufferBctu0Fifo1, /* UserFifoBuffer */
+        (boolean)FALSE, /* bEnNotif */
+        NULL_PTR, /* WatermarkNotification */
+        NULL_PTR, /* UnderrunNotification */
+        NULL_PTR /* OverrunNotification */
+    }
+};
 
 #define ADC_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Adc_MemMap.h"
@@ -125,6 +180,24 @@ const Bctu_Ip_ConfigType BctuIpConfigTriggerMode_0 =
     NULL_PTR, /* ListItemConfigs */
     0U, /* NumFifoConfigs */
     NULL_PTR /* FifoConfigs */
+};
+
+/**
+* @brief     Bctu Ip Config for Control Mode  configuration logical id 0 variant  .
+*/
+const Bctu_Ip_ConfigType BctuIpConfigControlMode_0 =
+{
+    (boolean)FALSE, /* LowPowerModeEn */
+    (boolean)TRUE, /* GlobalHwTriggersEn */
+    1U, /* NewDataDmaEnMask */
+    NULL_PTR, /* TriggerNotification */
+    { { NULL_PTR, NULL_PTR, NULL_PTR }, { NULL_PTR, NULL_PTR, NULL_PTR } }, /* AdcNotifications */
+    1U, /* NumTrigConfigs */
+    BctuIpControlModeInternalTriggers_0, /* TrigConfigs */
+    0U, /* NumListItems */
+    NULL_PTR, /* ListItemConfigs */
+    1U, /* NumFifoConfigs */
+    BctuIpResultFifos_0 /* FifoConfigs */
 };
 
 #define ADC_STOP_SEC_CONFIG_DATA_UNSPECIFIED
