@@ -191,6 +191,47 @@ static const Dma_Ip_GlobalConfigType LogicChannel1GlobalConfigPB =
 		/* boolean DisPreempt; */            (boolean)FALSE,
 	}, /* Priority */
 };
+static const Dma_Ip_TransferConfigType LogicChannel0TransferConfigPB =
+{
+	{
+		/* uint32 ScatterGatherAddr; */    0U,
+		/* uint32 DestinationStoreAddr; */ 0U,
+		/* uint8 BandwidthControl; */      DMA_IP_BWC_ENGINE_NO_STALL,
+		/* uint8 TransferModeControl; */   0U,
+		/* boolean EnStart; */             (boolean)FALSE,
+		/* boolean EnMajorInt; */          (boolean)FALSE,
+		/* boolean EnHalfMajorInt; */      (boolean)FALSE,
+		/* boolean DisAutoHwRequest; */    (boolean)FALSE,
+		/* boolean EnEndOfPacketSignal; */ (boolean)FALSE,
+	}, /* Control */
+	{
+		/* uint32 addr; */         0U,
+		/* sint32 lastAddrAdj; */  0,
+		/* sint16 signedOffset; */ 0,
+		/* uint8 transferSize; */  DMA_IP_TRANSFER_SIZE_1_BYTE,
+		/* uint8 modulo; */        0U,
+	}, /* Source */
+	{
+		/* uint32 addr; */         0U,
+		/* sint32 lastAddrAdj; */  0,
+		/* sint16 signedOffset; */ 0,
+		/* uint8 transferSize; */  DMA_IP_TRANSFER_SIZE_1_BYTE,
+		/* uint8 modulo; */        0U,
+	}, /* Destination */
+	{
+		/* uint32 size; */         0U,
+		/* sint32 offset; */       0,
+		/* uint8 LogicLinkCh; */   0U,
+		/* boolean EnLink; */      (boolean)FALSE,
+		/* boolean EnSrcOffset; */ (boolean)FALSE,
+		/* boolean EnDstOffset; */ (boolean)FALSE,
+	}, /* MinorLoop */
+	{
+		/* uint16 count; */        0U,
+		/* uint8 LogicLinkCh; */   0U,
+		/* boolean EnLink; */      (boolean)FALSE,
+	}, /* MajorLoop */
+};
 
 #define MCL_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 /* @violates @ref Mcl_Dma_h_REF_1 MISRA 2012 Required Directive 4.10, Precautions shall be taken in order to prevent the contents of a header file being included more than once. */
@@ -229,7 +270,7 @@ static const Dma_Ip_LogicChannelConfigType LogicChannel0ConfigPB =
 				/* Dma_Ip_Callback ErrIntCallback; */ NULL_PTR,
 		}, /* Dma_Ip_LogicChannelIdType */
 		&LogicChannel0GlobalConfigPB,
-		NULL_PTR,
+		&LogicChannel0TransferConfigPB,
 		NULL_PTR,
 };
 

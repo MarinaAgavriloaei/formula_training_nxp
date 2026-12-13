@@ -37,21 +37,26 @@ extern "C"{
 #include "Mcu.h"
 #include "Port.h"
 #include "Platform.h"
-#include "Dio.h"
 #include "Pwm.h"
 #include "CDD_Mcl.h"
 #include "Adc.h"
 #include "CDD_Uart.h"
 #include "Bctu_Ip.h"
 
-//buffer in ram pentru transferul DMA
-__attribute__((aligned(4))) volatile uint16 AdcDmaBuffer[1] = {0};
-uint8 UartMsg[64];
-//extern volatile uint32 BctuDmaFifo1[1];
+volatile uint8 SENSOR_MIN_PERCENT = 10U;//0.5V
+volatile uint8 SENSOR_MAX_PERCENT = 90U;//4.5V
 
+#define AVG_WINDOW_SHIFT     (3U)
+#define AVG_WINDOW_SIZE      (1U << AVG_WINDOW_SHIFT)
+#define UART_HYSTERESIS      (2U)
+
+uint8 UartMsg[80];
+volatile boolean pwmTick100Hz = FALSE;
 void Pwm_Notification_Ch0(void)
 {
 	/* Functie ceruta de AUTOSAR cand PwmNotificationSupported e activ*/
+	/* Activeaza flag-ul eMIOS pentru trigger-ul BCTU la 100 Hz */
+	pwmTick100Hz = TRUE;
 }
 
 static uint16 AppendUint(uint8 *buf, uint16 index, uint32 val)
@@ -95,68 +100,129 @@ static uint16 AppendText(uint8 *buf, uint16 index, const char *str)
 */
 int main(void)
 {
-	    /* Initialize the Mcu driver */
-	    Mcu_Init(NULL_PTR);
+	/* Initialize the Mcu driver */
+	Mcu_Init(NULL_PTR);
 
-	    /* Initialize the clock tree and apply PLL as system clock */
-	    Mcu_InitClock(McuClockSettingConfig_0);
-	    while (Mcu_GetPllStatus() != MCU_PLL_LOCKED){}
-	    Mcu_DistributePllClock();
+	/* Initialize the clock tree and apply PLL as system clock */
+	Mcu_InitClock(McuClockSettingConfig_0);
+	while (Mcu_GetPllStatus() != MCU_PLL_LOCKED){}
+	Mcu_DistributePllClock();
 
+	/* Apply a mode configuration */
+	Mcu_SetMode(McuModeSettingConf_0);
 
-	    /* Apply a mode configuration */
-	    Mcu_SetMode(McuModeSettingConf_0);
+	Port_Init(NULL_PTR);//NULL-PTR pentru modelul precompile
+	Platform_Init(NULL_PTR);
+	Mcl_Init(NULL_PTR);
+	/*Pwm config, receives configuration pointer*/
+	Pwm_Init(NULL_PTR);
+	Pwm_EnableNotification(PwmChannel_0, PWM_RISING_EDGE);
+	Adc_Init(NULL_PTR);
+	Uart_Init(NULL_PTR);
 
-		Port_Init(NULL_PTR);//NULL-PTR pentru modelul precompile
-		Platform_Init(NULL_PTR);
-		Mcl_Init(NULL_PTR);
-		/*Pwm config, receives configuration pointer*/
-		Pwm_Init(NULL_PTR);
-		Pwm_EnableNotification(PwmChannel_0, PWM_RISING_EDGE);
-		Adc_Init(NULL_PTR);
-		Uart_Init(NULL_PTR);
+	//porneste declansarea hardware pwm->bctu->Adc0_s8
+	Adc_EnableHardwareTrigger(AdcGroup_0);
+	Adc_EnableCTUTrigger(AdcGroup_0, AdcHwTrigger_0);
 
-		Adc_SetupResultBuffer(AdcGroup_0, (Adc_ValueGroupType*)AdcDmaBuffer);
-		//porneste declansarea hardware pwm->bctu->Adc0_s8->dma
-		Adc_EnableHardwareTrigger(AdcGroup_0);
-		Adc_EnableCTUTrigger(AdcGroup_0, AdcHwTrigger_0);
-		Adc_EnableCtuControlMode(0U);
+	uint16 sampleBuffer[AVG_WINDOW_SIZE] = {0U};
+	uint32 sampleSum = 0U;
+	uint8 sampleIndex = 0U;
+	boolean isFilterInitialized = FALSE;
 
+	uint16 lastSentValue = 0xFFFFU;
+	uint16 lastDutyCycle = 0xFFFFU;
 
+	//12 biti pe adc0 deci de la 0 la 4095
+	while(1)
+	{
+		if (pwmTick100Hz == TRUE)
+		{
+			pwmTick100Hz = FALSE;
+			Bctu_Ip_ClearStatusFlags(0U, BCTU_IP_NOTIF_ADC0);
 
-
-
-		//12 biti pe adc0 deci de la 0 la 4095
-		while(1){
 			/* Citeste direct rezultatul convertit de ADC0 din BCTU (instanta 0, ADC 0) */
-			uint16 value = Bctu_Ip_GetConvData(0U, 0U) & 0x0FFFU;//0-4096
-			//mapare adc 0..4096 pe pwm autosar 0 0x8000
-			uint16 dutyCycle = (uint16)(value * 8U);
-			if(dutyCycle < 0x0010U)
-			{
-				dutyCycle = 0x0010U;
-			}
-			else if(dutyCycle >0x7FF0U)
-			{
-				dutyCycle=0x7FF0U;
-			}
-			Pwm_SetDutyCycle(PwmChannel_0, dutyCycle);
+			uint16 digitalValue = Bctu_Ip_GetConvData(0U, 0U) & 0x0FFFU;//0-4096
 
-				//AdcDmaBuffer[0] actualizat de Dma la 100HZ
-				uint32 voltage_mv = ((uint32)value * 5000U) / 4095U;
+			if (!isFilterInitialized)
+			{
+				for (uint8 k = 0U; k < AVG_WINDOW_SIZE; k++)
+				{
+					sampleBuffer[k] = digitalValue;
+				}
+				sampleSum = (uint32)digitalValue * AVG_WINDOW_SIZE;
+				isFilterInitialized = TRUE;
+			}
+			else
+			{
+				sampleSum -= sampleBuffer[sampleIndex];
+				sampleBuffer[sampleIndex] = digitalValue;
+				sampleSum += digitalValue;
+				sampleIndex = (uint8)((sampleIndex + 1U) & (AVG_WINDOW_SIZE - 1U));
+			}
+
+			uint16 filteredValue = (uint16)(sampleSum >> AVG_WINDOW_SHIFT);
+
+			//caluculare pragurile adc  0...4095 pe baza limitelor in procente
+			uint8 minPct = (SENSOR_MIN_PERCENT > 99U) ? 99U : SENSOR_MIN_PERCENT;
+			uint8 maxPct = (SENSOR_MAX_PERCENT > 100U) ? 100U : SENSOR_MAX_PERCENT;
+			if (maxPct <= minPct)
+			{
+				maxPct = minPct + 1U;
+			}
+
+			uint16 adcMin = (uint16)(((uint32)minPct * 4095U) / 100U);
+			uint16 adcMax = (uint16)(((uint32)maxPct * 4095U) / 100U);
+
+			//trunchiere in intervalul acceptat
+			uint16 limitedValue = filteredValue;
+			if (limitedValue < adcMin)
+			{
+				limitedValue = adcMin;
+			}
+			else if (limitedValue > adcMax)
+			{
+				limitedValue = adcMax;
+			}
+
+			//scalare de la 0 la 100% Autosar pwm duty cycle(0x0010 .. 0x7FF0)
+			uint32 activeRange = (uint32)(adcMax - adcMin);
+			uint32 currentOffset = (uint32)(limitedValue - adcMin);
+			uint32 positionPercent = (currentOffset * 100U) / activeRange;
+			//0x7FF0-0x0010=32752-16=32732 utitai= margine de siguranta
+			//pwm sa nu devina linie continua si sa continue sa transmita impulsuri de trigger catre bctu
+			uint16 dutyCycle = (uint16)(0x0010U + ((currentOffset * (0x7FF0U - 0x0010U)) / activeRange));
+
+			//update pta29 brightness
+			if (dutyCycle != lastDutyCycle)
+			{
+				lastDutyCycle = dutyCycle;
+				Pwm_SetDutyCycle(PwmChannel_0, dutyCycle);
+			}
+
+			uint16 delta = (filteredValue >= lastSentValue)
+			               ? (filteredValue - lastSentValue)
+			               : (lastSentValue - filteredValue);
+
+			if ((lastSentValue == 0xFFFFU) || (delta > UART_HYSTERESIS))
+			{
+				lastSentValue = filteredValue;
+				uint32 voltageMv = ((uint32)filteredValue * 5000U) / 4095U;
 				uint16 len=0;
 				len= AppendText(UartMsg, len,"ADC0:");
-				len= AppendUint(UartMsg, len, value);
+				len= AppendUint(UartMsg, len, filteredValue);
 				len= AppendText(UartMsg, len," din 4095 =");
-				len= AppendUint(UartMsg, len, voltage_mv);
-				len= AppendText(UartMsg, len," mV\r\n");
+				len= AppendUint(UartMsg, len, voltageMv);
+				len= AppendText(UartMsg, len," mV, percent ");
+				len = AppendUint(UartMsg, len, positionPercent);
+				len = AppendText(UartMsg, len, "%\r\n");
 				//mesaj pe LPUART6 PTA16->USB OpenSDA
 				Uart_AsyncSend(0U, UartMsg, len);
 				//asteapta finalizare intrerupere LPUART6_IRQn
 				uint32 bytesRemaining = 0U;
 				while(Uart_GetStatus(0U, &bytesRemaining, UART_SEND) == UART_STATUS_OPERATION_ONGOING){};
-				for (volatile uint32 delay = 0U; delay < 1500000U; delay++) {}
+			}
 		}
+	}
 }
 
 #ifdef __cplusplus

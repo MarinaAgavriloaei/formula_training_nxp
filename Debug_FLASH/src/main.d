@@ -91,11 +91,7 @@ src/main.o: ../src/main.c \
  ../RTD/include/IntCtrl_Ip_TypesDef.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Devassert.h \
  C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h \
- ../RTD/include/IntCtrl_Ip.h ../RTD/include/Dio.h \
- C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dio_Cfg.h \
- C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Siul2_Dio_Ip_Cfg.h \
- C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Dio_MemMap.h \
- ../RTD/include/Pwm.h \
+ ../RTD/include/IntCtrl_Ip.h ../RTD/include/Pwm.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Pwm_Cfg.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Pwm_Ipw_Cfg.h \
  C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Emios_Pwm_Ip_Cfg.h \
@@ -296,10 +292,6 @@ C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/IntCtrl_Ip_Cfg.h
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Devassert.h:
 C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Mcal.h:
 ../RTD/include/IntCtrl_Ip.h:
-../RTD/include/Dio.h:
-C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Dio_Cfg.h:
-C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Siul2_Dio_Ip_Cfg.h:
-C\:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include/Dio_MemMap.h:
 ../RTD/include/Pwm.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Pwm_Cfg.h:
 C\:/Users/Public/WorkspaceFormula/K312_project/generate/include/Pwm_Ipw_Cfg.h:

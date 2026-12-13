@@ -1667,7 +1667,7 @@
                                  <setting name="dmaLogicChannel_ErrorInterruptCallback" value="NULL_PTR"/>
                                  <setting name="dmaLogicChannel_EcucPartitionRef" value=""/>
                                  <setting name="dmaLogicChannel_EnableGlobalConfig" value="true"/>
-                                 <setting name="dmaLogicChannel_EnableTransferConfig" value="false"/>
+                                 <setting name="dmaLogicChannel_EnableTransferConfig" value="true"/>
                                  <setting name="dmaLogicChannel_EnableScatterGather" value="false"/>
                                  <struct name="dmaLogicChannel_ConfigType">
                                     <setting name="Name" value="dmaLogicChannel_ConfigType"/>
