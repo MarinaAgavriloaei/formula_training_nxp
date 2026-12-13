@@ -171,7 +171,11 @@
 "./generate/src/Trgmux_Ip_PBcfg.o"
 "./generate/src/Tspc_Port_Ip_PBcfg.o"
 "./generate/src/Uart_Ipw_PBcfg.o"
+"./src/adc_sensor.o"
+"./src/general_init.o"
 "./src/main.o"
+"./src/pwm_led.o"
+"./src/uart_comm.o"
 -lc
 -lm
 -lgcc
